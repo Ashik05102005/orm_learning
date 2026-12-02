@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from .models import Employee
+from django.db.models import F , Count
 
 # Create your views here.
 def level_1(request):
@@ -63,3 +64,15 @@ def level_3(request) :
     }
 
     return render(request , 'level_3.html' , context)
+
+def anual_salary(request):
+    employees_anual_salary = Employee.objects.annotate(
+        anual_salary = F('salary') * 12
+    )
+    return render(request , 'anual_salary_list.html', {'employees_anual_salary' : employees_anual_salary})
+
+def department_count(request):
+    department_count = Employee.objects.values('department').annotate(
+        employee_count = Count('id')
+    )
+    return render(request , 'department_list.html' , {'department_count' : department_count})
