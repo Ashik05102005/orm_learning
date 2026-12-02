@@ -21,5 +21,6 @@ from employee import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.level_1 , name = 'level1'),
-    path('level_2/' , views.level_2 , name= 'level_2')
+    path('level_2/' , views.level_2 , name= 'level_2'),
+    path('level_3/' , views.level_3 , name='level_3')
 ]
