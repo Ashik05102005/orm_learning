@@ -1,0 +1,153 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Values and Values List{% endblock %}
+
+{% block content %}
+
+<div class="space-y-8">
+
+    <h1 class="text-3xl font-bold text-gray-800">
+        Django ORM - Values & Values List
+    </h1>
+
+    <!-- Employee Names -->
+    <div class="bg-white p-6 rounded-xl shadow">
+
+        <h2 class="text-xl font-bold mb-4 text-blue-600">
+            1. Employee Names - values()
+        </h2>
+
+        <table class="w-full text-left">
+            <thead>
+                <tr class="bg-gray-800 text-white">
+                    <th class="p-3">Name</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for emp in employee_names %}
+                <tr class="border-b">
+                    <td class="p-3">{{ emp.name }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td class="p-3">No employees found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+
+    <!-- Employee Names and Salaries -->
+    <div class="bg-white p-6 rounded-xl shadow">
+
+        <h2 class="text-xl font-bold mb-4 text-green-600">
+            2. Employee Names and Salaries - values()
+        </h2>
+
+        <table class="w-full text-left">
+            <thead>
+                <tr class="bg-gray-800 text-white">
+                    <th class="p-3">Name</th>
+                    <th class="p-3">Salary</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for emp in employee_name_and_salaries %}
+                <tr class="border-b">
+                    <td class="p-3">{{ emp.name }}</td>
+                    <td class="p-3">{{ emp.salary }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2" class="p-3">No employees found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+
+    <!-- Flat Values List -->
+    <div class="bg-white p-6 rounded-xl shadow">
+
+        <h2 class="text-xl font-bold mb-4 text-purple-600">
+            3. Employee Names - values_list(flat=True)
+        </h2>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+
+            {% for name in employee_name_values_list %}
+            <div class="bg-purple-50 text-purple-700 p-3 rounded-lg font-medium">
+                {{ name }}
+            </div>
+            {% empty %}
+            <p>No employees found.</p>
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- Named Tuple -->
+    <div class="bg-white p-6 rounded-xl shadow">
+
+        <h2 class="text-xl font-bold mb-4 text-orange-600">
+            4. Named Tuples - values_list(named=True)
+        </h2>
+
+        <table class="w-full text-left">
+            <thead>
+                <tr class="bg-gray-800 text-white">
+                    <th class="p-3">Name</th>
+                    <th class="p-3">Salary</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for emp in employee_name_with_named_tuple %}
+                <tr class="border-b">
+                    <td class="p-3">{{ emp.name }}</td>
+                    <td class="p-3">{{ emp.salary }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2" class="p-3">No employees found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+
+    <!-- Unique Departments -->
+    <div class="bg-white p-6 rounded-xl shadow">
+
+        <h2 class="text-xl font-bold mb-4 text-red-600">
+            5. Unique Departments - distinct()
+        </h2>
+
+        <div class="flex flex-wrap gap-3">
+
+            {% for dept in unique_departments %}
+            <span class="bg-red-50 text-red-700 px-4 py-2 rounded-full font-semibold">
+                {{ dept.department }}
+            </span>
+            {% empty %}
+            <p>No departments found.</p>
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

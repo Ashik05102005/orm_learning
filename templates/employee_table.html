@@ -1,0 +1,45 @@
+
+<div class="overflow-x-auto">
+    <table class="w-full border-collapse border border-gray-300">
+
+        <thead class="bg-gray-100">
+            <tr>
+                <th class="border p-3">ID</th>
+                <th class="border p-3">Name</th>
+                <th class="border p-3">Age</th>
+                <th class="border p-3">Salary</th>
+                <th class="border p-3">Bonus</th>
+                <!-- <th class="border p-3">Experience</th> -->
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for emp in employees %}
+
+            <tr class="text-center hover:bg-gray-50">
+
+                <td class="border p-3">{{ emp.id }}</td>
+                <td class="border p-3">{{ emp.name }}</td>
+                <td class="border p-3">{{ emp.age }}</td>
+                <td class="border p-3">{{ emp.salary }}</td>
+                <td class="border p-3">{{ emp.bonus }}</td>
+                <!-- <td class="border p-3">{{ emp.experience }}</td> -->
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="6"
+                    class="border p-4 text-center text-gray-500">
+                    No matching employees found.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+    </table>
+</div>
+

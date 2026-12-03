@@ -1,0 +1,182 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto px-4 py-8">
+
+    <h1 class="text-3xl font-bold text-center mb-8">
+        Django F() Objects Practice
+    </h1>
+
+
+    <!-- LEVEL 1 -->
+    <h2 class="text-2xl font-bold text-blue-600 mb-5">
+        Level 1 - Basic Field Comparisons
+    </h2>
+
+    {% for title, employees in level1_results %}
+    {% endfor %}
+
+    <!-- Salary Greater Than Bonus -->
+    <div class="mb-8">
+        <h3 class="text-lg font-semibold mb-3">
+            Salary Greater Than Bonus
+        </h3>
+
+        {% include 'employee_table.html' with employees=emp_salary_gt_bonus %}
+    </div>
+
+    <!-- Salary Equal To Bonus -->
+    <div class="mb-8">
+        <h3 class="text-lg font-semibold mb-3">
+            Salary Equal To Bonus
+        </h3>
+
+        {% include 'employee_table.html' with employees=emp_salary_eq_bonus %}
+    </div>
+
+
+    <!-- Bonus Greater Than 10% Salary -->
+    <div class="mb-8">
+        <h3 class="text-lg font-semibold mb-3">
+            Bonus Greater Than 10% of Salary
+        </h3>
+
+        {% include 'employee_table.html' with employees=emp_bonus_gt_10_percentage %}
+    </div>
+
+    <!-- Salary Less Than Twice Bonus -->
+    <div class="mb-8">
+        <h3 class="text-lg font-semibold mb-3">
+            Salary Less Than Twice Bonus
+        </h3>
+
+        {% include 'employee_table.html' with employees=emp_salary_lt_bonus_mul_2 %}
+    </div>
+
+
+    <!-- LEVEL 2 -->
+    <h2 class="text-2xl font-bold text-purple-600 mb-5 mt-10">
+        Level 2 - Mathematical Operations
+    </h2>
+
+    <div class="mb-8">
+        <h3 class="text-lg font-semibold mb-3">
+            Salary Greater Than Bonus + 20000
+        </h3>
+        {% include 'employee_table.html' with employees=salary_gt_bonus_plus_20000 %}
+    </div>
+
+    <div class="mb-8">
+        <h3 class="text-lg font-semibold mb-3">
+            Salary Greater Than Twice Bonus
+        </h3>
+        {% include 'employee_table.html' with employees=salary_gt_bonus_mul_2 %}
+    </div>
+
+
+    <div class="mb-8">
+        <h3 class="text-lg font-semibold mb-3">
+            Bonus Greater Than Half Salary
+        </h3>
+        {% include 'employee_table.html' with employees=bonus_gt_half_salary %}
+    </div>
+
+    <div class="mb-8">
+        <h3 class="text-lg font-semibold mb-3">
+            Salary Equal To Bonus × 5
+        </h3>
+        {% include 'employee_table.html' with employees=salary_eq_bonus_mul_5 %}
+    </div>
+
+    <!-- LEVEL 3 -->
+    <h2 class="text-2xl font-bold text-green-600 mb-5 mt-10">
+        Level 3 - Annotate() Calculations
+    </h2>
+
+    <!-- Total Income -->
+    <div class="mb-8">
+        <h3 class="text-lg font-semibold mb-3">
+            Total Income (Salary + Bonus)
+        </h3>
+
+        <div class="overflow-x-auto">
+            <table class="w-full border-collapse border border-gray-300">
+                <thead class="bg-gray-100">
+                    <tr>
+                        <th class="border p-3">Name</th>
+                        <th class="border p-3">Salary</th>
+                        <th class="border p-3">Bonus</th>
+                        <th class="border p-3">Total Income</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for emp in salary_and_bonus %}
+                    <tr class="text-center">
+                        <td class="border p-3">{{ emp.name }}</td>
+                        <td class="border p-3">{{ emp.salary }}</td>
+                        <td class="border p-3">{{ emp.bonus }}</td>
+                        <td class="border p-3 font-bold text-green-600">
+                            {{ emp.total_income }}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="p-4 text-center">
+                            No employees found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <!-- Remaining Salary -->
+    <div class="mb-8">
+        <h3 class="text-lg font-semibold mb-3">
+            Salary After Deducting Bonus
+        </h3>
+
+        <div class="overflow-x-auto">
+            <table class="w-full border-collapse border border-gray-300">
+                <thead class="bg-gray-100">
+                    <tr>
+                        <th class="border p-3">Name</th>
+                        <th class="border p-3">Salary</th>
+                        <th class="border p-3">Bonus</th>
+                        <th class="border p-3">Remaining Salary</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for emp in salary_after_deduct_bonus %}
+                    <tr class="text-center">
+                        <td class="border p-3">{{ emp.name }}</td>
+                        <td class="border p-3">{{ emp.salary }}</td>
+                        <td class="border p-3">{{ emp.bonus }}</td>
+                        <td class="border p-3 font-bold text-blue-600">
+                            {{ emp.remaining_salary }}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="p-4 text-center">
+                            No employees found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    
+</div>
+
+{% endblock %}
+

@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from .models import Employee
-from django.db.models import F , Count
+from django.db.models import F , Count , Avg , Sum , Min , Max
+from django.contrib.auth import authenticate
 
 # Create your views here.
 def level_1(request):
@@ -76,3 +77,121 @@ def department_count(request):
         employee_count = Count('id')
     )
     return render(request , 'department_list.html' , {'department_count' : department_count})
+
+def employee_summery(request):
+    res = Employee.objects.aggregate(
+        total_employees = Count('id') , 
+        total_salary = Sum('salary'),
+        average_salary = Avg('salary'),
+        highest_salary = Max('salary'),
+        lowest_salary = Min('salary'),
+    )
+    print(res)
+    return render(request , 'employee_summery.html',{'res' : res})
+
+def value_view(request):
+    # employee_names = 
+
+    context = {
+        'employee_names' :Employee.objects.values('name'),
+        'employee_name_and_salaries' : Employee.objects.values('name' , 'salary'),
+        'employee_name_values_list' : Employee.objects.values_list('name' , flat=True) ,
+        'employee_name_with_named_tuple' : Employee.objects.values_list('name' , 'salary' , named=True) ,
+        'unique_departments' : Employee.objects.values('department').distinct()
+    }
+    print(context)
+    return render(request , 'values.html' , context)
+
+from django.shortcuts import render
+from django.db.models import F
+from .models import Employee
+
+
+def F_function(request):
+
+    # LEVEL 1 - Basic field comparisons
+    # ----------------------------------
+
+    emp_salary_gt_bonus = Employee.objects.filter(
+        salary__gt=F('bonus')
+    )
+
+    emp_salary_eq_bonus = Employee.objects.filter(
+        salary=F('bonus')
+    )
+
+    emp_bonus_gt_10_percentage = Employee.objects.filter(
+        bonus__gt=F('salary') * 0.10
+    )
+
+    emp_salary_lt_bonus_mul_2 = Employee.objects.filter(
+        salary__lt=F('bonus') * 2
+    )
+
+
+    # LEVEL 2 - Mathematical operations
+    # ----------------------------------
+
+    salary_gt_bonus_plus_20000 = Employee.objects.filter(
+        salary__gt=F('bonus') + 20000
+    )
+
+    salary_gt_bonus_mul_2 = Employee.objects.filter(
+        salary__gt=F('bonus') * 2
+    )
+
+    bonus_gt_half_salary = Employee.objects.filter(
+        bonus__gt=F('salary') * 0.5
+    )
+
+    salary_eq_bonus_mul_5 = Employee.objects.filter(
+        salary=F('bonus') * 5
+    )
+
+
+
+    # LEVEL 3 - Annotate calculations
+    # ----------------------------------
+
+    salary_and_bonus = Employee.objects.annotate(
+        total_income=F('salary') + F('bonus')
+    )
+
+    salary_after_deduct_bonus = Employee.objects.annotate(
+        remaining_salary=F('salary') - F('bonus')
+    )
+
+    salary_incr_by_10_percentage = Employee.objects.annotate(
+        increased_salary=F('salary') * 1.10
+    )
+
+
+    # CONTEXT
+    # ----------------------------------
+
+    context = {
+
+        # LEVEL 1
+        'emp_salary_gt_bonus': emp_salary_gt_bonus,
+        'emp_salary_eq_bonus': emp_salary_eq_bonus,
+        # 'emp_age_gt_experience': emp_age_gt_experience,
+        'emp_bonus_gt_10_percentage': emp_bonus_gt_10_percentage,
+        'emp_salary_lt_bonus_mul_2': emp_salary_lt_bonus_mul_2,
+        # 'emp_age_gt_experience_plus_10': emp_age_gt_experience_plus_10,
+
+        # LEVEL 2
+        'salary_gt_bonus_plus_20000': salary_gt_bonus_plus_20000,
+        'salary_gt_bonus_mul_2': salary_gt_bonus_mul_2,
+        # 'age_lt_experience_mul_5': age_lt_experience_mul_5,
+        'bonus_gt_half_salary': bonus_gt_half_salary,
+        'salary_eq_bonus_mul_5': salary_eq_bonus_mul_5,
+        # 'age_gt_experience_mul_3': age_gt_experience_mul_3,
+
+        # LEVEL 3
+        'salary_and_bonus': salary_and_bonus,
+        'salary_after_deduct_bonus': salary_after_deduct_bonus,
+        'salary_incr_by_10_percentage': salary_incr_by_10_percentage,
+
+    }
+
+    return render(request, 'F_function.html', context)

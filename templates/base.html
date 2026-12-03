@@ -78,6 +78,33 @@
                        {% endif %}">
                         Department Count
                     </a>
+                    <a href="{% url 'employee_summery' %}"
+                       class="px-4 py-2 rounded-lg transition
+                       {% if request.resolver_match.url_name == 'employee_summery' %}
+                           bg-blue-600 text-white
+                       {% else %}
+                           text-gray-300 hover:bg-gray-700 hover:text-white
+                       {% endif %}">
+                        Employees Summary 
+                    </a>
+                    <a href="{% url 'values' %}"
+                       class="px-4 py-2 rounded-lg transition
+                       {% if request.resolver_match.url_name == 'values' %}
+                           bg-blue-600 text-white
+                       {% else %}
+                           text-gray-300 hover:bg-gray-700 hover:text-white
+                       {% endif %}">
+                        Values 
+                    </a>
+                    <a href="{% url 'F_function' %}"
+                       class="px-4 py-2 rounded-lg transition
+                       {% if request.resolver_match.url_name == 'F_function' %}
+                           bg-blue-600 text-white
+                       {% else %}
+                           text-gray-300 hover:bg-gray-700 hover:text-white
+                       {% endif %}">
+                        F() 
+                    </a>
 
                 </div>
 
