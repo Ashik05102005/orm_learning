@@ -9,16 +9,34 @@
     <title>{% block title %}Django ORM Practice{% endblock %}</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+    /* Hide sidebar scrollbar but keep scrolling enabled */
+    #sidebar nav {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    #sidebar nav::-webkit-scrollbar {
+        display: none;
+    }
+</style>
 </head>
 
 <body class="bg-gray-100 min-h-screen">
 
-    <!-- Navbar -->
-    <nav class="bg-gray-900 text-white shadow-lg  m-3 rounded-lg py-2">
+    <!-- Common Header -->
+    <header class="bg-gray-900 text-white shadow-lg sticky top-0 z-50">
 
-        <div class="max-w-7xl mx-auto px-6">
+        <div class="flex items-center justify-between px-5 md:px-8 h-16">
 
-            <div class="flex items-center justify-between h-16">
+            <div class="flex items-center gap-4">
+
+                <!-- Sidebar Toggle -->
+                <button onclick="toggleSidebar()"
+                        class="p-2 rounded-lg hover:bg-gray-700 transition"
+                        aria-label="Toggle sidebar">
+                    <span class="text-2xl">☰</span>
+                </button>
 
                 <!-- Logo -->
                 <a href="{% url 'level_1' %}"
@@ -26,109 +44,163 @@
                     ORM Practice
                 </a>
 
-                <!-- Navigation Links -->
-                <div class="flex items-center gap-2">
+            </div>
 
-                    <a href="{% url 'level_1' %}"
-                       class="px-4 py-2 rounded-lg transition
-                       {% if request.resolver_match.url_name == 'level_1' %}
-                           bg-blue-600 text-white
-                       {% else %}
-                           text-gray-300 hover:bg-gray-700 hover:text-white
-                       {% endif %}">
-                        Level 1
-                    </a>
+            <!-- Header Right -->
+            <div class="flex items-center gap-3">
+                <span class="hidden sm:block text-sm text-gray-300">
+                    Django Learning Dashboard
+                </span>
 
-                    <a href="{% url 'level_2' %}"
-                       class="px-4 py-2 rounded-lg transition
-                       {% if request.resolver_match.url_name == 'level_2' %}
-                           bg-blue-600 text-white
-                       {% else %}
-                           text-gray-300 hover:bg-gray-700 hover:text-white
-                       {% endif %}">
-                        Level 2
-                    </a>
-
-                    <a href="{% url 'level_3' %}"
-                       class="px-4 py-2 rounded-lg transition
-                       {% if request.resolver_match.url_name == 'level_3' %}
-                           bg-blue-600 text-white
-                       {% else %}
-                           text-gray-300 hover:bg-gray-700 hover:text-white
-                       {% endif %}">
-                        Level 3
-                    </a>
-
-                    <a href="{% url 'anual_salary' %}"
-                       class="px-4 py-2 rounded-lg transition
-                       {% if request.resolver_match.url_name == 'anual_salary' %}
-                           bg-blue-600 text-white
-                       {% else %}
-                           text-gray-300 hover:bg-gray-700 hover:text-white
-                       {% endif %}">
-                        Annual Salary
-                    </a>
-
-                    <a href="{% url 'department_count' %}"
-                       class="px-4 py-2 rounded-lg transition
-                       {% if request.resolver_match.url_name == 'department_count' %}
-                           bg-blue-600 text-white
-                       {% else %}
-                           text-gray-300 hover:bg-gray-700 hover:text-white
-                       {% endif %}">
-                        Department Count
-                    </a>
-                    <a href="{% url 'employee_summery' %}"
-                       class="px-4 py-2 rounded-lg transition
-                       {% if request.resolver_match.url_name == 'employee_summery' %}
-                           bg-blue-600 text-white
-                       {% else %}
-                           text-gray-300 hover:bg-gray-700 hover:text-white
-                       {% endif %}">
-                        Employees Summary 
-                    </a>
-                    <a href="{% url 'values' %}"
-                       class="px-4 py-2 rounded-lg transition
-                       {% if request.resolver_match.url_name == 'values' %}
-                           bg-blue-600 text-white
-                       {% else %}
-                           text-gray-300 hover:bg-gray-700 hover:text-white
-                       {% endif %}">
-                        Values 
-                    </a>
-                    <a href="{% url 'F_function' %}"
-                       class="px-4 py-2 rounded-lg transition
-                       {% if request.resolver_match.url_name == 'F_function' %}
-                           bg-blue-600 text-white
-                       {% else %}
-                           text-gray-300 hover:bg-gray-700 hover:text-white
-                       {% endif %}">
-                        F() 
-                    </a>
-
-                </div>
-
+                <span class="bg-blue-600 px-3 py-1 rounded-full text-xs font-semibold">
+                    ORM
+                </span>
             </div>
 
         </div>
 
-    </nav>
+    </header>
+
+
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="fixed top-16 left-0 z-40 w-64 h-[calc(100vh-4rem)]
+        bg-gray-900 text-white
+        transform -translate-x-full md:translate-x-0
+        transition-transform duration-300 flex flex-col">
+
+        <!-- Navigation -->
+        <nav class="flex-1 overflow-y-auto px-4 py-5 space-y-2">
+
+            <p class="text-xs uppercase tracking-wider text-gray-500 font-semibold px-3 mb-3">
+                ORM Practice
+            </p>
+
+            <a href="{% url 'level_1' %}"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg transition
+               {% if request.resolver_match.url_name == 'level_1' %}bg-blue-600 text-white{% else %}text-gray-300 hover:bg-gray-700{% endif %}">
+                <span>📘</span> Level 1
+            </a>
+
+            <a href="{% url 'level_2' %}"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg transition
+               {% if request.resolver_match.url_name == 'level_2' %}bg-blue-600 text-white{% else %}text-gray-300 hover:bg-gray-700{% endif %}">
+                <span>📗</span> Level 2
+            </a>
+
+            <a href="{% url 'level_3' %}"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg transition
+               {% if request.resolver_match.url_name == 'level_3' %}bg-blue-600 text-white{% else %}text-gray-300 hover:bg-gray-700{% endif %}">
+                <span>📙</span> Level 3
+            </a>
+
+
+            <p class="text-xs uppercase tracking-wider text-gray-500 font-semibold px-3 pt-6 pb-2">
+                Aggregation & Values
+            </p>
+
+            <a href="{% url 'anual_salary' %}"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg transition
+               {% if request.resolver_match.url_name == 'anual_salary' %}bg-blue-600 text-white{% else %}text-gray-300 hover:bg-gray-700{% endif %}">
+                <span>💰</span> Annual Salary
+            </a>
+
+            <a href="{% url 'department_count' %}"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg transition
+               {% if request.resolver_match.url_name == 'department_count' %}bg-blue-600 text-white{% else %}text-gray-300 hover:bg-gray-700{% endif %}">
+                <span>🏢</span> Department Count
+            </a>
+
+            <a href="{% url 'employee_summery' %}"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg transition
+               {% if request.resolver_match.url_name == 'employee_summery' %}bg-blue-600 text-white{% else %}text-gray-300 hover:bg-gray-700{% endif %}">
+                <span>📊</span> Employees Summary
+            </a>
+
+            <a href="{% url 'values' %}"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg transition
+               {% if request.resolver_match.url_name == 'values' %}bg-blue-600 text-white{% else %}text-gray-300 hover:bg-gray-700{% endif %}">
+                <span>📋</span> Values
+            </a>
+
+
+            <p class="text-xs uppercase tracking-wider text-gray-500 font-semibold px-3 pt-6 pb-2">
+                Advanced ORM
+            </p>
+
+            <a href="{% url 'F_function' %}"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg transition
+               {% if request.resolver_match.url_name == 'F_function' %}bg-blue-600 text-white{% else %}text-gray-300 hover:bg-gray-700{% endif %}">
+                <span>⚡</span> F() Objects
+            </a>
+
+            <a href="{% url 'manager_view' %}"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg transition
+               {% if request.resolver_match.url_name == 'manager_view' %}bg-blue-600 text-white{% else %}text-gray-300 hover:bg-gray-700{% endif %}">
+                <span>⚙️</span> Custom Model Manager
+            </a>
+
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="border-t border-gray-700 p-4 text-center">
+            <p class="text-xs text-gray-400">
+                Django ORM Practice
+            </p>
+            <p class="text-xs text-gray-500 mt-1">
+                Learning by Doing
+            </p>
+        </div>
+
+    </aside>
+
+
+    <!-- Overlay -->
+    <div id="sidebarOverlay"
+         onclick="toggleSidebar()"
+         class="fixed inset-0 bg-black bg-opacity-40 z-30 hidden">
+    </div>
 
 
     <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-6 py-8">
+    <main id="mainContent"
+      class="min-h-screen w-full md:ml-64 md:w-[calc(100%-16rem)] transition-all duration-300">
 
-        {% block content %}
+        <div class="max-w-7xl mx-auto px-5 md:px-8 py-8">
 
-        {% endblock %}
+            {% block content %}
+            {% endblock %}
+
+        </div>
+
+        <!-- Common Footer -->
+        <footer class="text-center text-gray-500 py-6">
+            Django ORM Practice | Learning by Doing
+        </footer>
 
     </main>
 
 
-    <!-- Footer -->
-    <footer class="text-center text-gray-500 py-6">
-        Django ORM Practice | Learning by Doing
-    </footer>
+    <!-- Sidebar JavaScript -->
+    <script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        const main = document.getElementById('mainContent');
+
+        sidebar.classList.toggle('-translate-x-full');
+        overlay.classList.toggle('hidden');
+
+        // Desktop content adjustment
+        if (window.innerWidth >= 768) {
+            main.classList.toggle('md:ml-64');
+            main.classList.toggle('md:ml-0');
+
+            main.classList.toggle('md:w-[calc(100%-16rem)]');
+            main.classList.toggle('md:w-full');
+        }
+    }
+</script>
 
 </body>
 </html>

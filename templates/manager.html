@@ -1,0 +1,74 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto px-5 py-8 grid gap-2">
+
+    <h1 class="text-3xl font-bold text-center mb-10">
+        Custom Model Manager Results
+    </h1>
+
+
+    <!-- LEVEL 1 -->
+    <h2 class="text-2xl font-bold text-blue-600 mb-5">
+        Level 1 - Basic Manager Methods
+    </h2>
+
+    <h3 class="font-semibold mb-3">All Employees</h3>
+    {% include 'employee_table.html' with employees=all_employees %}
+
+    <h3 class="font-semibold mb-3">High Salary (Above 50000)</h3>
+    {% include 'employee_table.html' with employees=high_salary %}
+
+    <h3 class="font-semibold mb-3">Low Salary (Below 35000)</h3>
+    {% include 'employee_table.html' with employees=low_salary %}
+
+    <h3 class="font-semibold mb-3">Young Employees (Below 25)</h3>
+    {% include 'employee_table.html' with employees=young_employees %}
+
+    <h3 class="font-semibold mb-3">IT Employees</h3>
+    {% include 'employee_table.html' with employees=it_employees %}
+
+
+    <!-- LEVEL 2 -->
+    <h2 class="text-2xl font-bold text-purple-600 mt-12 mb-5">
+        Level 2 - Manager Methods with Parameters
+    </h2>
+
+    <h3 class="font-semibold mb-3">Salary Greater Than 40000</h3>
+    {% include 'employee_table.html' with employees=salary_greater_than %}
+
+    <h3 class="font-semibold mb-3">Salary Between 30000 and 60000</h3>
+    {% include 'employee_table.html' with employees=salary_between %}
+
+    <h3 class="font-semibold mb-3">Employees By Department (IT)</h3>
+    {% include 'employee_table.html' with employees=employees_by_department %}
+
+    <h3 class="font-semibold mb-3">Employees Between Age 25 and 35</h3>
+    {% include 'employee_table.html' with employees=employees_by_age %}
+
+    <h3 class="font-semibold mb-3">Employees With Bonus Above 5000</h3>
+    {% include 'employee_table.html' with employees=employees_with_bonus %}
+
+
+    <!-- LEVEL 3 -->
+    <h2 class="text-2xl font-bold text-green-600 mt-12 mb-5">
+        Level 3 - Combining ORM Methods
+    </h2>
+
+    <h3 class="font-semibold mb-3">Salary Greater Than Bonus</h3>
+    {% include 'employee_table.html' with employees=salary_gt_bonus %}
+
+    <h3 class="font-semibold mb-3">Total Income Greater Than 60000</h3>
+    {% include 'employee_table.html' with employees=total_income_gt_60000 show_total_income=True %}
+
+    <h3 class="font-semibold mb-3">Employees Ordered By Salary (Descending)</h3>
+    {% include 'employee_table.html' with employees=sort_by_salary_in_desc %}
+
+    <h3 class="font-semibold mb-3">Non-IT Employees</h3>
+    {% include 'employee_table.html' with employees=non_it_employees %}
+
+</div>
+
+{% endblock %}

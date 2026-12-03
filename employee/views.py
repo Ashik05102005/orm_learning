@@ -195,3 +195,66 @@ def F_function(request):
     }
 
     return render(request, 'F_function.html', context)
+
+
+def manager_view(request):
+
+    # LEVEL 1 - Basic methods
+    all_employees = Employee.objects.all_employees()
+    high_salary = Employee.objects.high_salary()
+    low_salary = Employee.objects.low_salary()
+    young_employees = Employee.objects.young_employees()
+    it_employees = Employee.objects.it_employees()
+
+
+    # LEVEL 2 - Methods with parameters
+    salary_greater_than = Employee.objects.salary_greater_than(40000)
+
+    salary_between = Employee.objects.salary_between(
+        30000, 60000
+    )
+
+    employees_by_department = Employee.objects.employees_by_department('IT')
+
+    employees_by_age = Employee.objects.employees_by_age(
+        25, 35
+    )
+
+    employees_with_bonus = Employee.objects.employees_with_bonus(5000)
+
+
+    # LEVEL 3 - Combining ORM methods
+    salary_gt_bonus = Employee.objects.salary_gt_bonus()
+
+    total_income_gt_60000 = Employee.objects.total_income_gt_60000()
+
+    sort_by_salary_in_desc = Employee.objects.sort_by_salary_in_desc()
+
+    non_it_employees = Employee.objects.non_it_employees()
+
+
+    # CONTEXT
+    context = {
+
+        # LEVEL 1
+        'all_employees': all_employees,
+        'high_salary': high_salary,
+        'low_salary': low_salary,
+        'young_employees': young_employees,
+        'it_employees': it_employees,
+
+        # LEVEL 2
+        'salary_greater_than': salary_greater_than,
+        'salary_between': salary_between,
+        'employees_by_department': employees_by_department,
+        'employees_by_age': employees_by_age,
+        'employees_with_bonus': employees_with_bonus,
+
+        # LEVEL 3
+        'salary_gt_bonus': salary_gt_bonus,
+        'total_income_gt_60000': total_income_gt_60000,
+        'sort_by_salary_in_desc': sort_by_salary_in_desc,
+        'non_it_employees': non_it_employees,
+    }
+
+    return render(request, 'manager.html', context)

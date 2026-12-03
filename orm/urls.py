@@ -27,5 +27,6 @@ urlpatterns = [
     path('department_list/' , views.department_count , name='department_count' ) ,
     path('employee_summery/' , views.employee_summery , name = 'employee_summery'),
     path('values/' , views.value_view , name = 'values') ,
-    path('f-function/' , views.F_function , name='F_function')
+    path('f-function/' , views.F_function , name='F_function') ,
+    path('manager-view/',views.manager_view , name='manager_view')
 ]
