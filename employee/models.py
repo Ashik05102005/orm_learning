@@ -65,3 +65,18 @@ class Employee(models.Model):
 
     def __str__(self):
         return self.name
+
+
+employees = list(Employee.objects.all())
+for emp in employees:
+    if emp.department == "IT":
+        emp.salary += 5000
+    elif emp.department == 'HR':
+        emp.salary -= 5000
+    else :
+        emp.salary += 999
+
+Employee.objects.bulk_update(
+    employees ,
+    ['salary']
+)

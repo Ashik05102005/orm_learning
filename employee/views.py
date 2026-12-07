@@ -258,3 +258,8 @@ def manager_view(request):
     }
 
     return render(request, 'manager.html', context)
+
+
+
+
+
